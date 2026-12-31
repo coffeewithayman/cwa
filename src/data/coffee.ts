@@ -1,4 +1,4 @@
-// Coffee roasters shown on /coffee. Add, remove or reorder entries here.
+// Favorite roasters shown on /coffee. Add, remove or reorder entries here.
 
 export interface Roaster {
   name: string;

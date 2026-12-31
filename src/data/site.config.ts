@@ -167,9 +167,9 @@ export const nodes: NodeConfig[] = [
   },
   {
     id: "coffee",
-    mainText: "Recommended\nCoffee",
-    secondaryText: "ROASTERS",
-    tooltip: "Coffee roasters I recommend from around the country",
+    mainText: "Coffee",
+    secondaryText: "FAVORITES",
+    tooltip: "My favorite roasters, how I brew, and what I look for",
     href: "/coffee/",
     ringColor: "#c08457",
   },

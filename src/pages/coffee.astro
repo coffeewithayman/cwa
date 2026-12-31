@@ -3,15 +3,18 @@ import Layout from "../layouts/Layout.astro";
 import { roasters } from "../data/coffee";
 ---
 
-<Layout title="Recommended Coffee — Ayman Elsawah" description="Coffee roasters recommended by Ayman Elsawah.">
+<Layout title="Coffee — Ayman Elsawah" description="Ayman Elsawah's favorite coffee roasters, brew methods, and what to look for in a coffee.">
   <main>
     <header class="top">
       <a href="/" class="back">← Ayman Elsawah</a>
-      <span>recommended coffee</span>
+      <span>coffee</span>
     </header>
 
-    <h1>Recommended Coffee</h1>
-    <p class="lede">Coffee roasters I recommend from around the country.</p>
+    <h1>Coffee</h1>
+    <p class="lede">My favorite roasters, how I brew, and what I look for in a cup.</p>
+
+    <h2>Favorite Roasters</h2>
+    <p class="intro">Favorites from around the country and the world.</p>
 
     <ul class="roasters">
       {roasters.map((r) => (
@@ -24,6 +27,27 @@ import { roasters } from "../data/coffee";
         </li>
       ))}
     </ul>
+
+    <h2>Favorite Brew Methods</h2>
+    <dl class="brews">
+      <div>
+        <dt>V60</dt>
+        <dd>My daily brew.</dd>
+      </div>
+      <div>
+        <dt>Espresso</dt>
+        <dd>Sometimes, in the afternoon.</dd>
+      </div>
+    </dl>
+
+    <h2>What I Look For</h2>
+    <p class="prose">
+      I'm always looking for a light roast, so that I'm tasting the bean and not the roast.
+    </p>
+    <p class="prose">
+      This is all part of third wave coffee, which treats coffee as a craft: where the beans come from matters, and
+      lighter roasting lets that character come through.
+    </p>
   </main>
 </Layout>
 
@@ -56,6 +80,48 @@ import { roasters } from "../data/coffee";
   h1 {
     font-size: 2rem;
     margin: 0 0 0.5rem;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+    margin: 3rem 0 0.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .intro {
+    color: var(--secondary-text);
+    margin: 0 0 1.25rem;
+  }
+
+  .prose {
+    max-width: 60ch;
+    line-height: 1.6;
+    margin: 0 0 1rem;
+  }
+
+  .brews {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin: 0;
+  }
+
+  .brews div {
+    padding: 1.5rem;
+    border: 1px solid #2a2d30;
+    border-radius: 12px;
+  }
+
+  dt {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+
+  dd {
+    color: var(--secondary-text);
+    margin: 0;
   }
 
   .lede {
@@ -108,7 +174,8 @@ import { roasters } from "../data/coffee";
   }
 
   @media (max-width: 700px) {
-    .roasters {
+    .roasters,
+    .brews {
       grid-template-columns: 1fr;
     }
 
