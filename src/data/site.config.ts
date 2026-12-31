@@ -166,6 +166,14 @@ export const nodes: NodeConfig[] = [
     ringColor: "#e05a8a",
   },
   {
+    id: "coffee",
+    mainText: "Recommended\nCoffee",
+    secondaryText: "ROASTERS",
+    tooltip: "Coffee roasters I recommend from around the country",
+    href: "/coffee/",
+    ringColor: "#c08457",
+  },
+  {
     id: "misc-projects",
     mainText: "Misc\nProjects",
     secondaryText: "GITHUB",

@@ -1,0 +1,119 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { roasters } from "../data/coffee";
+---
+
+<Layout title="Recommended Coffee — Ayman Elsawah" description="Coffee roasters recommended by Ayman Elsawah.">
+  <main>
+    <header class="top">
+      <a href="/" class="back">← Ayman Elsawah</a>
+      <span>recommended coffee</span>
+    </header>
+
+    <h1>Recommended Coffee</h1>
+    <p class="lede">Coffee roasters I recommend from around the country.</p>
+
+    <ul class="roasters">
+      {roasters.map((r) => (
+        <li>
+          <a href={r.href} target="_blank" rel="noopener noreferrer">
+            <span class="location">{r.location}</span>
+            <span class="name">{r.name}</span>
+            <span class="site">{new URL(r.href).hostname.replace(/^www\./, "")} ↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </main>
+</Layout>
+
+<style>
+  main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1.25rem 2.5rem 3rem;
+  }
+
+  .top,
+  .location,
+  .site {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    color: var(--secondary-text);
+  }
+
+  .top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 2rem;
+  }
+
+  .back:hover {
+    color: var(--text);
+  }
+
+  h1 {
+    font-size: 2rem;
+    margin: 0 0 0.5rem;
+  }
+
+  .lede {
+    color: var(--secondary-text);
+    max-width: 60ch;
+    line-height: 1.5;
+    margin: 0 0 2rem;
+  }
+
+  .roasters {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .roasters a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    height: 100%;
+    padding: 1.5rem;
+    border: 1px solid #2a2d30;
+    border-radius: 12px;
+    background: #141618;
+  }
+
+  .roasters a:hover {
+    border-color: var(--center-ring);
+  }
+
+  .roasters a:focus-visible {
+    outline: 2px solid var(--center-ring);
+    outline-offset: 2px;
+  }
+
+  .location {
+    font-size: 0.7rem;
+  }
+
+  .name {
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+
+  .site {
+    font-size: 0.75rem;
+  }
+
+  @media (max-width: 700px) {
+    .roasters {
+      grid-template-columns: 1fr;
+    }
+
+    main {
+      padding-inline: 1.25rem;
+    }
+  }
+</style>
