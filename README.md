@@ -151,6 +151,12 @@ You generally shouldn't need to touch anything outside of
   stacked list with the same nodes/links, since a force graph doesn't work
   well on small screens.
 
+## Coffee (`/coffee`)
+
+Favorite roasters, brew methods, equipment and what to look for in a coffee.
+Roasters and equipment live in [`src/data/coffee.ts`](src/data/coffee.ts); the
+rest of the text is in [`src/pages/coffee.astro`](src/pages/coffee.astro).
+
 ## Talks & Videos (`/talks`)
 
 A searchable archive of every talk, panel, interview and podcast appearance,

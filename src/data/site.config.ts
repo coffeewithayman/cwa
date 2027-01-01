@@ -113,7 +113,7 @@ export const nodes: NodeConfig[] = [
     id: "security-cafe",
     mainText: "The Security\nCafe",
     secondaryText: "NEWSLETTER",
-    tooltip: "Substack newsletter on security leadership,  careers, and industry insights",
+    tooltip: "Substack newsletter on security leadership, careers, and industry insights",
     href: "https://securitycafe.io",
     ringColor: "#4a9eff",
   },
@@ -143,7 +143,7 @@ export const nodes: NodeConfig[] = [
   // },
   {
     id: "Enterprise-Security-Weekly",
-    mainText: "Eneterprise Security Weekly Co-Host",
+    mainText: "Enterprise Security Weekly Co-Host",
     secondaryText: "SPEAKING",
     tooltip: "Co-Host with Host Adrian Sanabria on the Enterprise Security Weekly Podcast",
     href: "https://youtu.be/o-Edp9puMEo?si=71SjUt1akYGDx4vH&t=2340",

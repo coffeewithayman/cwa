@@ -1,9 +1,9 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { roasters } from "../data/coffee";
+import { equipment, grinders, roasters } from "../data/coffee";
 ---
 
-<Layout title="Coffee — Ayman Elsawah" description="Ayman Elsawah's favorite coffee roasters, brew methods, and what to look for in a coffee.">
+<Layout title="Coffee — Ayman Elsawah" description="Ayman Elsawah's favorite coffee roasters, brew methods, equipment, and what to look for in a coffee.">
   <main>
     <header class="top">
       <a href="/" class="back">← Ayman Elsawah</a>
@@ -11,7 +11,7 @@ import { roasters } from "../data/coffee";
     </header>
 
     <h1>Coffee</h1>
-    <p class="lede">My favorite roasters, how I brew, and what I look for in a cup.</p>
+    <p class="lede">My favorite roasters, how I brew, my equipment, and what I look for in a cup.</p>
 
     <h2>Favorite Roasters</h2>
     <p class="intro">Favorites from around the country.</p>
@@ -39,6 +39,26 @@ import { roasters } from "../data/coffee";
         <dd>Sometimes, in the afternoon.</dd>
       </div>
     </dl>
+
+    <h2>My Equipment</h2>
+    <ul class="gear">
+      {equipment.map((g) => (
+        <li>
+          <span class="gear-name">{g.name}</span>
+          {g.note && <span class="gear-note">{g.note}</span>}
+        </li>
+      ))}
+    </ul>
+
+    <h3>Grinder</h3>
+    <ul class="gear">
+      {grinders.map((g) => (
+        <li>
+          <span class="gear-name">{g.name}</span>
+          {g.note && <span class="gear-note">{g.note}</span>}
+        </li>
+      ))}
+    </ul>
 
     <h2>What I Look For</h2>
     <p class="prose">
@@ -122,6 +142,38 @@ import { roasters } from "../data/coffee";
   dd {
     color: var(--secondary-text);
     margin: 0;
+  }
+
+  h3 {
+    font-size: 1rem;
+    margin: 1.75rem 0 0.75rem;
+  }
+
+  .gear {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: 0.75rem;
+  }
+
+  .gear li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid #2a2d30;
+    border-radius: 12px;
+  }
+
+  .gear-name {
+    font-weight: 600;
+  }
+
+  .gear-note {
+    font-size: 0.85rem;
+    color: var(--secondary-text);
   }
 
   .lede {
